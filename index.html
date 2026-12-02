@@ -254,7 +254,8 @@ window.addEventListener('scroll',onScroll,{passive:true});
 window.addEventListener('resize',window.rtLayout);
 window.addEventListener('hashchange',function(){if(location.hash)jump(location.hash.slice(1),false);});
 window.addEventListener('popstate',function(){if(location.hash)jump(location.hash.slice(1),false);});
-window.addEventListener('load',function(){window.rtLayout();if(location.hash)setTimeout(function(){jump(location.hash.slice(1),false);},50);});
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+window.addEventListener('load',function(){if(location.hash)history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);window.rtLayout();});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(window.rtLayout);
 window.rtLayout();
 function openMail(body){
